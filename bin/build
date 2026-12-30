@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-ruby tests/check.rb
+# Exercise template and Markdown rendering without a UTF-8 host locale.
+LC_ALL=C ruby tests/check.rb
 ruby blog.rb build

@@ -39,14 +39,14 @@ Dir.mktmpdir do |folder|
     FileUtils.mv('drafts/a-test.md', 'posts/a-test.md')
     File.write('posts/a-test.md', <<~MARKDOWN)
       ---
-      title: "SRE & engineering"
+      title: "SRE & engenharia — produção"
       date: "2026-12-26"
       topic: SRE
       summary: "A < B"
       ---
       ## Try it
 
-      This is **important**.
+      This is **important**. Ação e reação.
 
       ```sh
       echo "one" > file
@@ -57,9 +57,13 @@ Dir.mktmpdir do |folder|
     Blog.new.build
     home = File.read('dist/index.html')
     check(home.index('href="/a-test/"') < home.index('href="/cost-per-job/"'), 'Sort order is wrong')
-    page = File.read('dist/a-test/index.html')
+    page = File.read('dist/a-test/index.html', encoding: 'UTF-8')
     check(page.include?('<strong>important</strong>') && page.include?('&gt; file'), 'Markdown rendering failed')
-    check(page.include?('SRE &amp; engineering'), 'Metadata is not escaped')
+    check(page.include?('Ação e reação.'), 'UTF-8 Markdown was corrupted')
+    %w[index.html a-test/index.html feed.xml].each do |path|
+      content = File.read("dist/#{path}", encoding: 'UTF-8')
+      check(content.valid_encoding? && content.include?('SRE &amp; engenharia — produção'), "Invalid UTF-8 or escaping in #{path}")
+    end
     %w[a-test/index.html feed.xml sitemap.xml].each do |path|
       check(File.read("dist/#{path}").include?('https://blog.example.com/a-test/'), "Incorrect URL in #{path}")
     end

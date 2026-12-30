@@ -60,7 +60,7 @@ class Blog
   def read_post(path)
     slug = File.basename(path, '.md')
     validate_slug(slug)
-    match = File.read(path).gsub("\r\n", "\n").match(/\A---\n(.+?)\n---\n(.+)\z/m)
+    match = File.read(path, encoding: 'UTF-8').gsub("\r\n", "\n").match(/\A---\n(.+?)\n---\n(.+)\z/m)
     abort "#{path} needs a metadata block followed by Markdown." unless match && !match[2].strip.empty?
     data = YAML.safe_load(match[1], permitted_classes: [Date])
     %w[title topic summary].each do |key|
@@ -80,7 +80,8 @@ class Blog
   end
 
   def render(name, locals = {})
-    ERB.new(File.read("templates/#{name}.erb"), trim_mode: '-').result_with_hash(locals.merge(site: self))
+    template = File.read("templates/#{name}.erb", encoding: 'UTF-8')
+    ERB.new(template, trim_mode: '-').result_with_hash(locals.merge(site: self))
   end
 
   attr_reader :origin
