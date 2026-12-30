@@ -26,7 +26,7 @@
     </div>
   </div>
   <% if posts.empty? %>
-  <p class="empty" id="welcome"><%= t['empty'] %> <a href="<%= site.url('/feed.xml') %>"><%= t['subscribe'] %> →</a></p>
+  <p class="empty" id="welcome"><%= t['empty'] %></p>
   <% end %>
   <input type="search" id="search" aria-label="<%= t['search'] %>" placeholder="<%= t['placeholder'] %>" hidden>
   <div id="articles">

@@ -26,7 +26,6 @@
     <nav aria-label="<%= t['menu'] %>">
       <a href="<%= site.url('/') %>" <%= 'aria-current="page"' if path == '/' %>><%= t['writing'] %></a>
       <a href="<%= site.url('/about/') %>" <%= 'aria-current="page"' if path == '/about/' %>><%= t['about'] %></a>
-      <a class="rss" href="<%= site.url('/feed.xml') %>"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="1.4" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS</a>
       <div class="languages" role="group" aria-label="<%= t['languages'] %>">
         <% Blog::LANGUAGES.each do |locale, label| %>
         <a href="<%= site.url(path, locale) %>" lang="<%= locale %>" hreflang="<%= locale %>"
@@ -43,7 +42,9 @@
   <footer class="wrap">
     <span>© <%= Date.today.year %> <%= Blog::AUTHOR %></span>
     <a href="<%= Blog::GITHUB %>">GitHub ↗</a>
-    <a href="<%= site.url('/feed.xml') %>"><%= t['feed'] %></a>
+    <a class="rss" href="<%= site.url('/feed.xml') %>" aria-label="<%= t['feed'] %>" title="<%= t['feed'] %>">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="1.4" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>
+    </a>
   </footer>
 </body>
 </html>
