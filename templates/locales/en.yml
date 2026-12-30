@@ -30,7 +30,7 @@ draft:
   summary: A short description for the article list and RSS feed.
   body: Write your opening paragraph here.
 hello: Hi, I’m Roger
-bio: I’m a Senior Cloud Engineer at Clutch, based in São Paulo, Brazil. I have more than 10 years of experience building software and cloud infrastructure for healthcare, e-commerce, and financial services.
+bio: I live in São Paulo, Brazil, and work as a Senior Cloud Engineer at Clutch. I’ve spent over a decade building software and cloud infrastructure for healthcare, e-commerce, and financial services.
 sections:
   - heading: Helping credit unions become fintechs
     paragraphs:

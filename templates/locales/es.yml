@@ -30,7 +30,7 @@ draft:
   summary: Una breve descripción para la lista de artículos y el canal RSS.
   body: Escribe el primer párrafo aquí.
 hello: Hola, soy Roger
-bio: Vivo en São Paulo, Brasil, y soy ingeniero sénior de nube en Clutch. Tengo más de 10 años de experiencia desarrollando software e infraestructura en la nube para los sectores de salud, comercio electrónico y servicios financieros.
+bio: Vivo en São Paulo, Brasil, y trabajo como ingeniero sénior de nube en Clutch. Llevo más de una década desarrollando software e infraestructura en la nube para empresas de salud, comercio electrónico y servicios financieros.
 sections:
   - heading: Cómo ayudamos a las cooperativas de crédito a convertirse en fintechs
     paragraphs:
