@@ -36,7 +36,7 @@ original: Idioma do artigo
 draft:
   summary: Uma breve descrição para a lista de artigos e o feed RSS.
   body: Escreva o primeiro parágrafo aqui.
-hello: Oi, eu sou o Roger
+hello: Olá
 bio: Moro em São Paulo e trabalho como engenheiro de nuvem sênior na Clutch. Há mais de dez anos, desenvolvo software e infraestrutura em nuvem para empresas de saúde, comércio eletrônico e serviços financeiros.
 sections:
   - heading: Como ajudamos cooperativas de crédito a se tornarem fintechs
