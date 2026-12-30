@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Field Notes — <%= Blog::AUTHOR %></title>
+  <link><%= site.origin %>/</link>
+  <atom:link href="<%= site.origin %>/feed.xml" rel="self" type="application/rss+xml"/>
+  <description><%= Blog::DESCRIPTION %></description>
+  <language>en</language>
+  <% posts.each do |post| %>
+  <item>
+    <title><%= site.h(post[:title]) %></title>
+    <link><%= site.origin + post[:path] %></link>
+    <guid><%= site.origin + post[:path] %></guid>
+    <pubDate><%= Time.utc(post[:date].year, post[:date].month, post[:date].day).rfc2822 %></pubDate>
+    <category><%= site.h(post[:topic]) %></category>
+    <description><%= site.h(post[:summary]) %></description>
+  </item>
+  <% end %>
+</channel>
+</rss>

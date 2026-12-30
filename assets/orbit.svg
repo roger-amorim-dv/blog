@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170 112">
+  <defs>
+    <g id="ring" fill="none" stroke="currentColor">
+      <ellipse rx="52" ry="21"/><ellipse rx="52" ry="21" transform="rotate(9)"/><ellipse rx="52" ry="21" transform="rotate(18)"/><ellipse rx="52" ry="21" transform="rotate(27)"/>
+    </g>
+  </defs>
+  <path d="M85 0v112M0 56h170M30 1l110 110M30 111 140 1" stroke="#b8b7af" stroke-dasharray="3 3"/>
+  <g transform="translate(85 56) scale(1 .85)" color="#242422">
+    <use xlink:href="#ring"/><use xlink:href="#ring" transform="rotate(36)"/><use xlink:href="#ring" transform="rotate(72)"/><use xlink:href="#ring" transform="rotate(108)"/><use xlink:href="#ring" transform="rotate(144)" color="#f85519" stroke-width="1.8"/>
+  </g>
+  <circle cx="85" cy="56" r="10" fill="#fa601f"/>
+</svg>

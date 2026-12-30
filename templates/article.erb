@@ -1,0 +1,9 @@
+<article class="narrow">
+  <a class="back" href="/">← All articles</a>
+  <%= site.render('meta', post: post) %>
+  <h1><%= site.h(post[:title]) %></h1>
+  <div class="prose"><%= post[:body] %></div>
+  <% if older %>
+  <a class="older" href="<%= older[:path] %>">Older article → <strong><%= site.h(older[:title]) %></strong></a>
+  <% end %>
+</article>

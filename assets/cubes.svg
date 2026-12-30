@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170 112">
+  <defs>
+    <pattern id="grid" width="40" height="20" patternUnits="userSpaceOnUse"><path d="m0 0 40 20m0-20L0 20" stroke="#d0cfc6" stroke-width=".6"/></pattern>
+    <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0v3" stroke="#272722"/></pattern>
+    <g id="box" stroke="#232321" stroke-width="1.2" stroke-linejoin="round">
+      <path fill="currentColor" d="M0-20 20-10v23L0 23l-20-10v-23Z"/>
+      <path fill="url(#hatch)" d="M0 0 20-10v23L0 23Z"/>
+      <path d="M0 0-20-10" fill="none"/>
+    </g>
+  </defs>
+  <rect width="170" height="112" fill="url(#grid)"/>
+  <g color="#fbfaf5">
+    <use xlink:href="#box" x="85" y="41"/><use xlink:href="#box" x="59" y="54"/><use xlink:href="#box" x="111" y="54"/><use xlink:href="#box" x="85" y="67"/>
+    <use xlink:href="#box" x="85" y="34" color="#ff6627"/>
+  </g>
+</svg>

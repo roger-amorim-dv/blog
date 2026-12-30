@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170 112">
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0v12" fill="none" stroke="#d4d3c9"/></pattern>
+    <g id="step" stroke="#1c1c1a" stroke-linejoin="round">
+      <path d="M0 16 32 0l16 8v80l-32 16-16-8Z" fill="#fbfaf6"/>
+      <path d="M16 24 48 8v80l-32 16Z" fill="#343531"/>
+      <path d="m0 16 16 8"/>
+    </g>
+  </defs>
+  <rect width="170" height="112" fill="url(#grid)"/>
+  <use xlink:href="#step" x="25" y="70"/><use xlink:href="#step" x="41" y="57"/><use xlink:href="#step" x="57" y="44"/><use xlink:href="#step" x="73" y="31"/><use xlink:href="#step" x="89" y="18"/>
+  <circle cx="60" cy="27" r="15" fill="#fa5c17"/>
+</svg>
