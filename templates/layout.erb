@@ -1,30 +1,39 @@
 <!doctype html>
-<html lang="en">
+<html lang="<%= lang %>">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= site.h(title) %></title>
   <meta name="description" content="<%= site.h(description) %>">
   <% unless path == '/404.html' %>
-  <link rel="canonical" href="<%= site.origin + path %>">
-  <meta property="og:url" content="<%= site.origin + path %>">
+  <link rel="canonical" href="<%= site.origin + canonical %>">
+  <% translations.each do |locale| %>
+  <link rel="alternate" hreflang="<%= locale %>" href="<%= site.origin + site.url(path, locale) %>">
+  <% end %>
+  <meta property="og:url" content="<%= site.origin + canonical %>">
   <meta property="og:title" content="<%= site.h(title) %>">
   <meta property="og:description" content="<%= site.h(description) %>">
   <% end %>
   <link rel="icon" href="/assets/mark.svg">
-  <link rel="alternate" type="application/rss+xml" title="Field Notes" href="/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="<%= t['title'] %>" href="<%= site.url('/feed.xml') %>">
   <script src="/assets/site.js"></script>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main"><%= t['skip'] %></a>
   <header class="wrap">
-    <a class="brand" href="/"><img src="/assets/mark.svg" width="32" height="32" alt=""><%= Blog::AUTHOR %></a>
-    <nav aria-label="Main">
-      <a href="/" <%= 'aria-current="page"' if path == '/' %>>Writing</a>
-      <a href="/about/" <%= 'aria-current="page"' if path == '/about/' %>>About</a>
-      <a class="rss" href="/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="1.4" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS</a>
-      <button id="theme" aria-label="Dark mode" aria-pressed="false" hidden>
+    <a class="brand" href="<%= site.url('/') %>"><img src="/assets/mark.svg" width="32" height="32" alt=""><%= Blog::AUTHOR %></a>
+    <nav aria-label="<%= t['menu'] %>">
+      <a href="<%= site.url('/') %>" <%= 'aria-current="page"' if path == '/' %>><%= t['writing'] %></a>
+      <a href="<%= site.url('/about/') %>" <%= 'aria-current="page"' if path == '/about/' %>><%= t['about'] %></a>
+      <a class="rss" href="<%= site.url('/feed.xml') %>"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="1.4" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS</a>
+      <div class="languages" role="group" aria-label="<%= t['languages'] %>">
+        <% Blog::LANGUAGES.each do |locale, label| %>
+        <a href="<%= site.url(path, locale) %>" lang="<%= locale %>" hreflang="<%= locale %>"
+           aria-label="<%= label %>" title="<%= label %>" <%= 'aria-current="true"' if locale == lang %>><%= locale.upcase %></a>
+        <% end %>
+      </div>
+      <button id="theme" aria-label="<%= t['theme'] %>" aria-pressed="false" hidden>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.1A9 9 0 1 1 10.9 3 7.2 7.2 0 0 0 21 13.1Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
       </button>
@@ -34,7 +43,7 @@
   <footer class="wrap">
     <span>© <%= Date.today.year %> <%= Blog::AUTHOR %></span>
     <a href="<%= Blog::GITHUB %>">GitHub ↗</a>
-    <a href="/feed.xml">RSS feed</a>
+    <a href="<%= site.url('/feed.xml') %>"><%= t['feed'] %></a>
   </footer>
 </body>
 </html>

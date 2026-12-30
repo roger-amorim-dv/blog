@@ -1,0 +1,51 @@
+title: Notas de campo
+description: Toda semana, escrevo sobre engenharia de nuvem, DevOps, SRE, IA aplicada e capital de risco.
+skip: Ir para o conteúdo
+menu: Navegação principal
+languages: Idioma
+writing: Artigos
+about: Sobre
+profile: Sobre Roger Amorim
+theme: Modo escuro
+feed: Feed RSS
+role: Engenheiro de nuvem sênior na Clutch
+latest: Artigos recentes
+filter: Filtrar artigos por tema
+topics: Todos os temas
+search: Buscar artigos
+placeholder: Buscar por título, tema ou resumo…
+empty: Estou preparando meu primeiro artigo. Assine o feed para receber o texto assim que eu publicar.
+subscribe: Assinar via RSS
+none: Nenhum artigo encontrado.
+reset: Limpar filtros
+all: Todos os artigos
+older: Artigo anterior
+minutes: "%d min de leitura"
+months: [jan, fev, mar, abr, mai, jun, jul, ago, set, out, nov, dez]
+date: "%{day} de %{month} de %{year}"
+missing: Página não encontrada
+original: Idioma do artigo
+draft:
+  topic: Engenharia
+  summary: Uma breve descrição para a lista de artigos e o feed RSS.
+  body: Escreva o primeiro parágrafo aqui.
+hello: Oi, eu sou o Roger
+bio: Moro em São Paulo e sou engenheiro de nuvem sênior na Clutch. Tenho mais de 10 anos de experiência desenvolvendo software e infraestrutura em nuvem para os setores de saúde, comércio eletrônico e serviços financeiros.
+sections:
+  - heading: Como manter as cooperativas de crédito no ar
+    paragraphs:
+      - Imagine que você está pedindo um empréstimo e o sistema sai do ar. Quanto tempo vai ter que esperar? Quando voltar, os dados que acabou de preencher ainda estarão lá?
+      - Essas perguntas orientam o trabalho de recuperação de desastres que lidero na Clutch. Junto com os times de engenharia, defino metas de recuperação e faço testes para verificar se conseguimos cumpri-las. Também projeto a infraestrutura que atende a várias cooperativas de crédito e uso IA para revisar código e automatizar tarefas operacionais.
+  - heading: Do desenvolvimento de software à engenharia de nuvem
+    paragraphs:
+      - Na Fecorp Consultoria e Auditoria Empresarial, desenvolvi software para a entrega de obrigações fiscais. Na CodeIT Solutions e depois na Resource IT Solutions, trabalhei em uma plataforma de planos de saúde para a GAMA e a Qualicorp.
+      - Na Empiricus, ajudei a construir uma plataforma de comércio eletrônico em Java. Quando passei para a área de nuvem, assumi o desafio de manter essa mesma plataforma no ar durante os picos de acesso dos lançamentos. Migrei serviços para a AWS e melhorei o processo de implantação no Kubernetes.
+      - Na Ton, trabalhei com sistemas de pagamento. Automatizei o provisionamento de infraestrutura com Terraform e padronizei o processo de implantação. Com isso, os times conseguiram lançar novas funcionalidades até 40% mais rápido.
+  - heading: A experiência de empreender
+    paragraphs:
+      - Fundei a Enjoy IT Solutions, onde atuei como CEO e CTO. Entregamos mais de 30 projetos para mais de 20 clientes, entre eles o Grupo Moura e o Banco Sofisa. Para a Science Valley, liderei o desenvolvimento de uma plataforma que conectava pacientes a pesquisadores clínicos e dava suporte a mais de 15 estudos por ano.
+      - À frente da consultoria, aprendi a entender primeiro o que o cliente precisa fazer e só então escolher a tecnologia. Levo essa perspectiva para o mundo do capital de risco. Sou membro da Anjos do Brasil, onde aprendo sobre investimento-anjo e mentoria para startups.
+  - heading: Aprender e ensinar
+    paragraphs:
+      - De vez em quando, assumo uma turma de AWS como voluntário na Escola da Nuvem. Ajudo os alunos a se preparar para provas de certificação e entrevistas para o primeiro emprego na área de nuvem.
+      - Sou formado em Ciência da Computação e fiz uma pós-graduação em aplicações de inteligência artificial e aprendizado de máquina nos negócios na Texas McCombs.

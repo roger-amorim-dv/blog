@@ -15,10 +15,9 @@ class Blog
   GITHUB = 'https://github.com/roger-amorim-dv'
   LINKEDIN = 'https://www.linkedin.com/in/roger-amorim-6a932a153/'
   PORTRAIT = "#{GITHUB}.png?size=512"
-  DESCRIPTION = 'Weekly notes on cloud engineering, DevOps, SRE, applied AI, and venture capital.'
-  BIO = 'Roger Amorim is a Senior Cloud Engineer at Clutch, a former founder and CTO, and a volunteer AWS mentor based in São Paulo, Brazil.'
+  LANGUAGES = { 'en' => 'English', 'pt-BR' => 'Português do Brasil', 'es' => 'Español' }.freeze
   ART = %w[wave cubes orbit stairs].freeze
-  RESERVED = %w[about assets index 404].freeze
+  RESERVED = %w[about assets index 404 en pt-br es].freeze
 
   def initialize(preview: false)
     @preview = preview
@@ -40,21 +39,25 @@ class Blog
       slug&.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) && !RESERVED.include?(slug)
   end
 
-  def new_draft(slug)
+  def new_draft(slug, language = 'en')
     validate_slug(slug)
-    abort 'That article already exists.' if File.exist?("posts/#{slug}.md")
-    FileUtils.mkdir_p('drafts')
-    path = "drafts/#{slug}.md"
+    locale = LANGUAGES.keys.find { |lang| lang.casecmp?(language) }
+    abort 'Choose en, pt-br or es.' unless locale
+    filename = url("/#{slug}.md", locale)
+    abort 'That article already exists.' if File.exist?("posts#{filename}")
+    path = "drafts#{filename}"
+    FileUtils.mkdir_p(File.dirname(path))
+    draft = strings_for(locale).fetch('draft')
     File.open(path, 'wx') do |file|
       file.puts <<~MARKDOWN
         ---
         title: "#{slug.tr('-', ' ').capitalize}"
         date: "#{Date.today.iso8601}"
-        topic: "Engineering"
-        summary: "A short description for the article list and RSS feed."
+        topic: "#{draft.fetch('topic')}"
+        summary: "#{draft.fetch('summary')}"
         ---
 
-        Write your opening paragraph here.
+        #{draft.fetch('body')}
       MARKDOWN
     end
     puts "Created #{path}. Run ruby blog.rb preview to read it locally."
@@ -82,16 +85,30 @@ class Blog
     abort "#{path} — #{e.message}"
   end
 
+  def url(path, lang = @lang)
+    lang == 'en' ? path : "/#{lang.downcase}#{path}"
+  end
+
+  def strings_for(lang)
+    YAML.safe_load(File.read("templates/locales/#{lang.downcase}.yml", encoding: 'UTF-8'))
+  end
+
+  def format_date(date)
+    format(@strings.fetch('date'), day: date.day, month: @strings.fetch('months')[date.month - 1], year: date.year)
+  end
+
   def render(name, locals = {})
     template = File.read("templates/#{name}.erb", encoding: 'UTF-8')
-    ERB.new(template, trim_mode: '-').result_with_hash(locals.merge(site: self))
+    ERB.new(template, trim_mode: '-').result_with_hash(locals.merge(site: self, t: @strings, lang: @lang))
   end
 
   attr_reader :origin
 
-  def page(path, title, description, body)
-    html = render('layout', path: path, title: title, description: description, body: body)
-    output = path.end_with?('/') ? "#{path}index.html" : path
+  def page(path, title, description, body, translations = LANGUAGES.keys)
+    canonical = url(path, translations.include?(@lang) ? @lang : translations.first)
+    html = render('layout', path: path, title: title, description: description, body: body,
+                  canonical: canonical, translations: translations)
+    output = url(path.end_with?('/') ? "#{path}index.html" : path)
     if @preview
       # File URLs work even without a local HTTP server.
       prefix = '../' * (output.count('/') - 1)
@@ -105,29 +122,54 @@ class Blog
     File.write(@output + output, html)
   end
 
-  def build
-    files = Dir['posts/*.md']
-    if @preview
-      files += Dir['drafts/*.md']
-      files = Dir['examples/*.md'] if files.empty?
+  def collect_posts(directories)
+    groups = {}
+    directories.each do |dir|
+      LANGUAGES.each_key do |lang|
+        Dir["#{dir}#{url('/*.md', lang)}"].each do |file|
+          post = read_post(file)
+          versions = groups[post[:path]] ||= {}
+          abort "Duplicate article #{file}" if versions.key?(lang)
+          versions[lang] = post.merge(lang: lang)
+        end
+      end
     end
-    posts = files.map { |file| read_post(file) }.sort_by { |p| [p[:date], p[:path]] }.reverse
-    abort 'A draft and post have the same slug.' unless posts.map { |p| p[:path] }.uniq.size == posts.size
+    groups
+  end
+
+  def build_language(lang, groups)
+    @lang = lang
+    @strings = strings_for(lang)
+    posts = groups.values.map do |versions|
+      # Keep the archive complete even when a translation hasn't been written yet.
+      available = LANGUAGES.keys & versions.keys
+      (versions[lang] || versions.fetch(available.first)).merge(translations: available)
+    end.sort_by { |p| [p[:date], p[:path]] }.reverse
+
+    FileUtils.mkdir_p(@output + url('/'))
+    page('/', "#{@strings.fetch('title')} — #{AUTHOR}", @strings.fetch('description'), render('index', posts: posts))
+    page('/about/', @strings.fetch('profile'), @strings.fetch('bio'), render('about'))
+    page('/404.html', @strings.fetch('missing'), '', render('404'))
+    posts.each_with_index do |post, i|
+      page(post[:path], "#{post[:title]} — #{AUTHOR}", post[:summary],
+           render('article', post: post, older: posts[i + 1]), post[:translations])
+    end
+    translated = posts.select { |post| post[:lang] == lang }
+    File.write(@output + url('/feed.xml'), render('feed', posts: translated.first(30)))
+    (['/', '/about/'] + translated.map { |post| post[:path] }).map { |path| url(path) }
+  end
+
+  def build
+    groups = collect_posts(@preview ? %w[posts drafts] : %w[posts])
+    groups = collect_posts(%w[examples]) if @preview && groups.empty?
     FileUtils.rm_rf(@output)
     FileUtils.mkdir_p(@output)
     FileUtils.cp_r('assets', @output)
-    page('/', "Field Notes — #{AUTHOR}", DESCRIPTION, render('index', posts: posts))
-    page('/about/', "About #{AUTHOR}", BIO, render('about'))
-    page('/404.html', 'Page not found', '', '<section class="narrow"><h1>Page not found.</h1><a href="/">Browse all articles →</a></section>')
-    posts.each_with_index do |post, i|
-      page(post[:path], "#{post[:title]} — #{AUTHOR}", post[:summary], render('article', post: post, older: posts[i + 1]))
-    end
-    File.write("#{@output}/feed.xml", render('feed', posts: posts.first(30)))
-    urls = ['/', '/about/'] + posts.map { |p| p[:path] }
+    urls = LANGUAGES.keys.flat_map { |lang| build_language(lang, groups) }
     File.write("#{@output}/sitemap.xml", %(<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n) +
       urls.map { |url| "<url><loc>#{@origin}#{url}</loc></url>\n" }.join + "</urlset>\n")
     File.write("#{@output}/robots.txt", "User-agent: *\nAllow: /\nSitemap: #{@origin}/sitemap.xml\n")
-    puts "Built #{posts.size} articles in #{@output}/index.html"
+    puts "Built #{groups.size} articles in #{LANGUAGES.size} languages under #{@output}/"
   end
 end
 
@@ -135,10 +177,10 @@ if __FILE__ == $PROGRAM_NAME
   Dir.chdir(__dir__)
   begin
     case ARGV[0]
-    when 'new' then Blog.new.new_draft(ARGV[1])
+    when 'new' then Blog.new.new_draft(ARGV[1], ARGV[2] || 'en')
     when 'preview' then Blog.new(preview: true).build
     when 'build', nil then Blog.new.build
-    else abort 'Usage: ruby blog.rb [new SLUG | preview | build]'
+    else abort 'Usage: ruby blog.rb [new SLUG [en|pt-br|es] | preview | build]'
     end
   rescue ArgumentError, Errno::EEXIST => e
     abort e.message

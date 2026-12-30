@@ -4,9 +4,9 @@
       <ellipse rx="52" ry="21"/><ellipse rx="52" ry="21" transform="rotate(9)"/><ellipse rx="52" ry="21" transform="rotate(18)"/><ellipse rx="52" ry="21" transform="rotate(27)"/>
     </g>
   </defs>
-  <path d="M85 0v112M0 56h170M30 1l110 110M30 111 140 1" stroke="#b8b7af" stroke-dasharray="3 3"/>
-  <g transform="translate(85 56) scale(1 .85)" color="#242422">
-    <use xlink:href="#ring"/><use xlink:href="#ring" transform="rotate(36)"/><use xlink:href="#ring" transform="rotate(72)"/><use xlink:href="#ring" transform="rotate(108)"/><use xlink:href="#ring" transform="rotate(144)" color="#f85519" stroke-width="1.8"/>
+  <path d="M85 0v112M0 56h170M30 1l110 110M30 111 140 1" stroke="#a3c7ad" stroke-dasharray="3 3"/>
+  <g transform="translate(85 56) scale(1 .85)" color="#072e20">
+    <use xlink:href="#ring"/><use xlink:href="#ring" transform="rotate(36)"/><use xlink:href="#ring" transform="rotate(72)"/><use xlink:href="#ring" transform="rotate(108)"/><use xlink:href="#ring" transform="rotate(144)" color="#009950" stroke-width="1.8"/>
   </g>
-  <circle cx="85" cy="56" r="10" fill="#fa601f"/>
+  <circle cx="85" cy="56" r="10" fill="#00bd69"/>
 </svg>

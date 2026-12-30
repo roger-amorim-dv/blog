@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170 112">
   <defs>
-    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".65" fill="#c6c5ba"/></pattern>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".65" fill="#9ecdb2"/></pattern>
     <path id="line" fill="none" d="M-6 63C21 63 21 52 43 52S65 99 87 54 109-7 132 35 160 47 183 47"/>
     <g id="ribbon">
       <use xlink:href="#line"/><use xlink:href="#line" y="3"/><use xlink:href="#line" y="6"/><use xlink:href="#line" y="9"/><use xlink:href="#line" y="12"/>
     </g>
   </defs>
   <rect width="170" height="112" fill="url(#dots)"/>
-  <g transform="rotate(-9 85 56) skewX(-15) translate(15 -7)" stroke="#242521" stroke-width="1.1">
-    <use xlink:href="#ribbon" stroke="#f3581b" stroke-width="1.55"/><use xlink:href="#ribbon" y="15"/><use xlink:href="#ribbon" y="30"/>
+  <g transform="rotate(-9 85 56) skewX(-15) translate(15 -7)" stroke="#072e20" stroke-width="1.1">
+    <use xlink:href="#ribbon" stroke="#009856" stroke-width="1.55"/><use xlink:href="#ribbon" y="15"/><use xlink:href="#ribbon" y="30"/>
   </g>
 </svg>

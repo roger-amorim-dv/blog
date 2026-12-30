@@ -1,33 +1,23 @@
 <section class="profile">
   <div class="intro">
     <div>
-      <h1>Hi, I’m Roger<span>.</span></h1>
-      <p>I’m a Senior Cloud Engineer at Clutch, based in São Paulo, Brazil. I build the infrastructure credit unions use to open accounts and process loans.</p>
+      <h1><%= t['hello'] %><span>.</span></h1>
+      <p><%= t['bio'] %></p>
       <div class="profile-links">
         <a href="<%= Blog::LINKEDIN %>">LinkedIn ↗</a>
         <a href="<%= Blog::GITHUB %>">GitHub ↗</a>
-        <a href="/feed.xml">RSS feed</a>
+        <a href="<%= site.url('/feed.xml') %>"><%= t['feed'] %></a>
       </div>
     </div>
     <img class="portrait" src="<%= Blog::PORTRAIT %>" width="248" height="248" alt="<%= Blog::AUTHOR %>" referrerpolicy="no-referrer">
   </div>
 
   <div class="narrow prose">
-    <h2>What happens when a system goes down?</h2>
-    <p>Imagine you’re applying for a loan when the service goes offline. How long will you have to wait? Will the information you just entered still be there when you come back?</p>
-    <p>Those are the questions behind my disaster recovery work at Clutch. I lead the effort to set recovery targets with engineering teams and measure how well we meet them. I also design cloud infrastructure that serves multiple credit unions and use AI to help review code and automate routine operations.</p>
-
-    <h2>How I got into infrastructure</h2>
-    <p>I started my career in 2017 writing software for tax reporting and later for health insurance. At Empiricus, I helped build an e-commerce platform in Java. When I moved into cloud engineering, my job was to keep that same platform running through the rush of a product launch.</p>
-    <p>At Ton, I worked on payment systems. I used Terraform to automate infrastructure setup and standardized how teams deployed their code. That helped them ship new features up to 40% faster.</p>
-
-    <h2>Building a company</h2>
-    <p>I founded Enjoy IT Solutions and served as its CEO and CTO. We delivered more than 30 projects for over 20 clients. For Science Valley, I led the development of a platform that connected patients with clinical researchers and supported more than 15 studies a year.</p>
-    <p>Running a consultancy taught me to start with what a customer needs to do and work backward to the technology. I bring that perspective to my interest in venture capital. I’m a member of Anjos do Brasil, where I’m learning about angel investing and advising startups.</p>
-
-    <h2>Learning and teaching</h2>
-    <p>Every week, I volunteer as an AWS mentor at Escola da Nuvem. I help people prepare for certifications, practice interviews, and find their first jobs in cloud engineering.</p>
-    <p>I studied computer science at UNINOVE and completed postgraduate studies in business applications of AI and machine learning at Texas McCombs.</p>
-    <p>I write about what I’m learning here on <a href="/">Field Notes</a>. If you’d like to compare notes, <a href="<%= Blog::LINKEDIN %>">connect with me on LinkedIn</a>.</p>
+    <% t.fetch('sections').each do |section| %>
+      <h2><%= site.h(section.fetch('heading')) %></h2>
+      <% section.fetch('paragraphs').each do |paragraph| %>
+        <p><%= site.h(paragraph) %></p>
+      <% end %>
+    <% end %>
   </div>
 </section>

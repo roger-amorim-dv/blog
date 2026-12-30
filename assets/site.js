@@ -24,11 +24,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const search = byId('search')
   const toggle = byId('toggle-search')
   const articles = [...document.querySelectorAll('.entry')]
+  const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
   function filter() {
-    const query = search.value.trim().toLowerCase()
+    const query = normalize(search.value.trim())
     for (const article of articles) {
       article.hidden = (topic.value && topic.value !== article.dataset.topic) ||
-        !article.textContent.toLowerCase().includes(query)
+        !normalize(article.textContent).includes(query)
     }
     byId('no-results').hidden = articles.some(article => !article.hidden)
   }

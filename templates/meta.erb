@@ -1,5 +1,8 @@
 <div class="meta">
-  <strong><%= site.h(post[:topic]) %></strong>
-  <time datetime="<%= post[:date] %>"><%= post[:date].strftime('%b %-d, %Y') %></time>
-  <span><%= post[:minutes] %> min read</span>
+  <strong lang="<%= post[:lang] %>"><%= site.h(post[:topic]) %></strong>
+  <time datetime="<%= post[:date] %>"><%= site.format_date(post[:date]) %></time>
+  <span><%= format(t['minutes'], post[:minutes]) %></span>
+  <% if post[:lang] != lang %>
+    <small><%= t['original'] %> · <%= Blog::LANGUAGES.fetch(post[:lang]) %></small>
+  <% end %>
 </div>

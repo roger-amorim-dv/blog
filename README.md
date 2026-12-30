@@ -58,6 +58,20 @@ git push origin main
 
 You can also create or edit a file under `posts/` on [GitHub](https://github.com/roger-amorim-dv/blog) and merge it to `main`. Cloudflare runs the same checks either way.
 
+## Writing in three languages
+
+Keep the same filename for all versions of an article. Each Markdown file has its own title, topic, summary and body. Use the same date and artwork across translations.
+
+| Language | New draft command | Published file | URL |
+| --- | --- | --- | --- |
+| English | `ruby blog.rb new retry-budgets` | `posts/retry-budgets.md` | `/retry-budgets/` |
+| Brazilian Portuguese | `ruby blog.rb new retry-budgets pt-br` | `posts/pt-br/retry-budgets.md` | `/pt-br/retry-budgets/` |
+| Spanish | `ruby blog.rb new retry-budgets es` | `posts/es/retry-budgets.md` | `/es/retry-budgets/` |
+
+Move a translated draft into its matching folder when ready. For example, run `mkdir -p posts/pt-br` and then `mv -i drafts/pt-br/retry-budgets.md posts/pt-br/`. Commit and push as usual.
+
+Readers can switch languages without losing their place in the archive. If a translation is missing, the page shows the available article with a language label. Each RSS feed includes only posts written in its language. The sitemap lists each published translation once.
+
 ## One-time Cloudflare Pages setup
 
 1. Push this repository to GitHub with `git push -u origin main`. If the remote already contains changes, review and integrate those first.
@@ -85,4 +99,4 @@ When using the default address, the build derives the public origin from Cloudfl
 
 ## Customize
 
-Edit the author, profile link and description in `blog.rb`, the About page in `templates/about.erb`, and the styles in `assets/site.css`. Run `sh bin/build` after changes. The preview and production directories are regenerated, so keep your own files out of them.
+Edit the author and profile links in `blog.rb`, the translated site text and biography in `templates/locales/`, and the styles in `assets/site.css`. Run `sh bin/build` after changes. The preview and production directories are regenerated, so keep your own files out of them.

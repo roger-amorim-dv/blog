@@ -26,8 +26,20 @@ Dir.mktmpdir do |folder|
     check(blog.origin == 'https://notes.pages.dev', 'Temporary deployment URL in canonical links')
     blog.build
     check(!File.exist?('dist/retry-budgets'), 'An example was deployed')
+    Blog::LANGUAGES.each_key do |lang|
+      base = "dist#{blog.url('/', lang)}"
+      check(blog.strings_for(lang).keys.sort == blog.strings_for('en').keys.sort, "Incomplete #{lang} translations")
+      %w[index.html about/index.html 404.html].each do |path|
+        html = File.read(base + path, encoding: 'UTF-8')
+        check(html.include?(%(<html lang="#{lang}">)), "Wrong language in #{base + path}")
+      end
+      check(File.read(base + 'feed.xml').include?("<language>#{lang}</language>"), "Wrong feed language for #{lang}")
+    end
     Blog.new(preview: true).build
     check(File.read('.preview/index.html').include?('href="retry-budgets/index.html"'), 'Example missing from preview')
+    preview = File.read('.preview/pt-br/retry-budgets/index.html', encoding: 'UTF-8')
+    check(preview.include?('22 de dez de 2026'), 'Expected localized article date')
+    check(preview.include?('href="../../es/retry-budgets/index.html"'), 'Language switch lost the article')
 
     blog.new_draft('a-test')
     blog.build
@@ -68,10 +80,21 @@ Dir.mktmpdir do |folder|
       check(File.read("dist/#{path}").include?('https://blog.example.com/a-test/'), "Incorrect URL in #{path}")
     end
 
+    blog.new_draft('a-test', 'pt-br')
+    FileUtils.mkdir_p('posts/pt-br')
+    FileUtils.mv('drafts/pt-br/a-test.md', 'posts/pt-br/')
+    Blog.new.build
+    pt_feed = File.read('dist/pt-br/feed.xml', encoding: 'UTF-8')
+    check(pt_feed.include?('https://blog.example.com/pt-br/a-test/'), 'Missing translated article')
+    check(!pt_feed.include?('cost-per-job'), 'Untranslated article in Portuguese feed')
+    es_page = File.read('dist/es/a-test/index.html', encoding: 'UTF-8')
+    check(es_page.include?('Idioma del artículo · English'), 'Missing fallback language label')
+    check(es_page.include?('rel="canonical" href="https://blog.example.com/a-test/"'), 'Incorrect fallback canonical')
+    FileUtils.rm('posts/pt-br/a-test.md')
     FileUtils.rm('posts/a-test.md')
     Blog.new.build
     check(!File.exist?('dist/a-test'), 'Removed article was retained')
-    %w[about assets ../unsafe Bad_Name].each do |slug|
+    %w[about assets en pt-br es ../unsafe Bad_Name].each do |slug|
       expect_failure("Accepted #{slug}") { blog.validate_slug(slug) }
     end
   end

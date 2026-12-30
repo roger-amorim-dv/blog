@@ -1,49 +1,49 @@
 <section class="hero">
   <div>
-    <h1>Field Notes<span>.</span></h1>
-    <p><%= Blog::DESCRIPTION %></p>
-    <a class="byline" href="/about/">
+    <h1><%= t['title'] %><span>.</span></h1>
+    <p><%= t['description'] %></p>
+    <a class="byline" href="<%= site.url('/about/') %>">
       <img class="portrait" src="<%= Blog::PORTRAIT %>" width="48" height="48" alt="" referrerpolicy="no-referrer">
       <span><strong><%= Blog::AUTHOR %> <span aria-hidden="true">→</span></strong>
-        Senior Cloud Engineer at Clutch</span>
+        <%= t['role'] %></span>
     </a>
   </div>
   <img src="/assets/stack.svg" width="430" height="300" alt="">
 </section>
 <section aria-labelledby="latest">
   <div class="toolbar">
-    <h2 id="latest">Latest articles</h2>
+    <h2 id="latest"><%= t['latest'] %></h2>
     <% unless posts.empty? %>
     <div id="tools" hidden>
-      <select aria-label="Filter articles by topic" id="topic">
-        <option value="">All topics</option>
+      <select aria-label="<%= t['filter'] %>" id="topic">
+        <option value=""><%= t['topics'] %></option>
         <% posts.map { |p| p[:topic] }.uniq.sort.each do |topic| %>
         <option><%= site.h(topic) %></option>
         <% end %>
       </select>
-      <button aria-expanded="false" aria-controls="search" aria-label="Search articles" id="toggle-search">
+      <button aria-expanded="false" aria-controls="search" aria-label="<%= t['search'] %>" id="toggle-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
       </button>
     </div>
     <% end %>
   </div>
   <% if posts.empty? %>
-  <p class="empty">The first article is on its way. <a href="/feed.xml">Follow via RSS</a> to get it when it’s published.</p>
+  <p class="empty"><%= t['empty'] %> <a href="<%= site.url('/feed.xml') %>"><%= t['subscribe'] %> →</a></p>
   <% else %>
-  <input type="search" id="search" aria-label="Search articles" placeholder="Search titles, topics, and summaries…" hidden>
+  <input type="search" id="search" aria-label="<%= t['search'] %>" placeholder="<%= t['placeholder'] %>" hidden>
   <div id="articles">
     <% posts.each do |post| %>
-    <a class="entry" href="<%= post[:path] %>" data-topic="<%= site.h(post[:topic]) %>">
+    <a class="entry" href="<%= site.url(post[:path]) %>" data-topic="<%= site.h(post[:topic]) %>">
       <img src="/assets/<%= post[:art] %>.svg" width="170" height="112" alt="">
       <div>
         <%= site.render('meta', post: post) %>
-        <h3><%= site.h(post[:title]) %></h3>
-        <p><%= site.h(post[:summary]) %></p>
+        <h3 lang="<%= post[:lang] %>"><%= site.h(post[:title]) %></h3>
+        <p lang="<%= post[:lang] %>"><%= site.h(post[:summary]) %></p>
       </div>
       <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
     </a>
     <% end %>
   </div>
-  <p class="empty" id="no-results" role="status" hidden>No articles match. <button id="reset">Clear filters</button></p>
+  <p class="empty" id="no-results" role="status" hidden><%= t['none'] %> <button id="reset"><%= t['reset'] %></button></p>
   <% end %>
 </section>

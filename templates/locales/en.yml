@@ -1,0 +1,51 @@
+title: Field Notes
+description: Weekly notes on cloud engineering, DevOps, SRE, applied AI, and venture capital.
+skip: Skip to content
+menu: Main navigation
+languages: Language
+writing: Writing
+about: About
+profile: About Roger Amorim
+theme: Dark mode
+feed: RSS feed
+role: Senior Cloud Engineer at Clutch
+latest: Latest articles
+filter: Filter articles by topic
+topics: All topics
+search: Search articles
+placeholder: Search titles, topics, and summaries…
+empty: I’m working on my first article. Follow the feed to get it when it’s published.
+subscribe: Follow via RSS
+none: No articles match.
+reset: Clear filters
+all: All articles
+older: Older article
+minutes: "%d min read"
+months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+date: "%{month} %{day}, %{year}"
+missing: Page not found
+original: Article language
+draft:
+  topic: Engineering
+  summary: A short description for the article list and RSS feed.
+  body: Write your opening paragraph here.
+hello: Hi, I’m Roger
+bio: I’m a Senior Cloud Engineer at Clutch, based in São Paulo, Brazil. I have more than 10 years of experience building software and cloud infrastructure for healthcare, e-commerce, and financial services.
+sections:
+  - heading: Keeping credit unions online
+    paragraphs:
+      - Imagine you’re applying for a loan when the service goes offline. How long will you have to wait? Will the information you just entered still be there when you come back?
+      - Those questions guide my disaster recovery work at Clutch. I lead the effort to set and test recovery targets with engineering teams. I also design infrastructure that serves multiple credit unions and use AI to review code and automate routine operations.
+  - heading: From software to cloud engineering
+    paragraphs:
+      - At Fecorp Consultoria e Auditoria Empresarial, I built tax reporting software. At CodeIT Solutions and later at Resource IT Solutions, I worked on a health insurance platform for GAMA and Qualicorp.
+      - At Empiricus, I helped build an e-commerce platform in Java. When I moved into cloud engineering, my job was to keep that same platform running through the rush of a product launch. I migrated services to AWS and improved how we deployed them on Kubernetes.
+      - At Ton, I worked on payment systems. I used Terraform to automate infrastructure setup and standardized how teams deployed their code. That helped them ship new features up to 40% faster.
+  - heading: Building a company
+    paragraphs:
+      - I founded Enjoy IT Solutions and served as its CEO and CTO. We delivered more than 30 projects for over 20 clients, including Grupo Moura and Banco Sofisa. For Science Valley, I led the development of a platform that connected patients with clinical researchers and supported more than 15 studies a year.
+      - Running a consultancy taught me to start with what a customer needs to do and work backward to the technology. I bring that perspective to venture capital. I’m a member of Anjos do Brasil, where I’m learning about angel investing and advising startups.
+  - heading: Learning and teaching
+    paragraphs:
+      - I occasionally teach an AWS class as a volunteer at Escola da Nuvem. I help students prepare for certification exams and interviews for their first cloud jobs.
+      - I have a degree in computer science and completed postgraduate studies in business applications of AI and machine learning at Texas McCombs.
