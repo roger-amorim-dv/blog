@@ -13,7 +13,10 @@ require 'yaml'
 class Blog
   AUTHOR = 'Roger Amorim'
   GITHUB = 'https://github.com/roger-amorim-dv'
-  DESCRIPTION = 'Weekly writing on software engineering, DevOps, SRE, and venture capital.'
+  LINKEDIN = 'https://www.linkedin.com/in/roger-amorim-6a932a153/'
+  PORTRAIT = "#{GITHUB}.png?size=512"
+  DESCRIPTION = 'Weekly notes on cloud engineering, DevOps, SRE, applied AI, and venture capital.'
+  BIO = 'Roger Amorim is a Senior Cloud Engineer at Clutch, a former founder and CTO, and a volunteer AWS mentor based in São Paulo, Brazil.'
   ART = %w[wave cubes orbit stairs].freeze
   RESERVED = %w[about assets index 404].freeze
 
@@ -114,7 +117,7 @@ class Blog
     FileUtils.mkdir_p(@output)
     FileUtils.cp_r('assets', @output)
     page('/', "Field Notes — #{AUTHOR}", DESCRIPTION, render('index', posts: posts))
-    page('/about/', "About — #{AUTHOR}", DESCRIPTION, render('about'))
+    page('/about/', "About #{AUTHOR}", BIO, render('about'))
     page('/404.html', 'Page not found', '', '<section class="narrow"><h1>Page not found.</h1><a href="/">Browse all articles →</a></section>')
     posts.each_with_index do |post, i|
       page(post[:path], "#{post[:title]} — #{AUTHOR}", post[:summary], render('article', post: post, older: posts[i + 1]))

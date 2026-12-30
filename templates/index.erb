@@ -2,6 +2,11 @@
   <div>
     <h1>Field Notes<span>.</span></h1>
     <p><%= Blog::DESCRIPTION %></p>
+    <a class="byline" href="/about/">
+      <img class="portrait" src="<%= Blog::PORTRAIT %>" width="48" height="48" alt="" referrerpolicy="no-referrer">
+      <span><strong><%= Blog::AUTHOR %> <span aria-hidden="true">→</span></strong>
+        Senior Cloud Engineer at Clutch</span>
+    </a>
   </div>
   <img src="/assets/stack.svg" width="430" height="300" alt="">
 </section>
