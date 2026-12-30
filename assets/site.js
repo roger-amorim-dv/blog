@@ -47,7 +47,8 @@ document.addEventListener('DOMContentLoaded', () => {
   byId('reset').onclick = () => {
     topic.value = search.value = ''
     filter()
-    ;(search.hidden ? topic : search).focus()
+    const control = search.hidden ? topic : search
+    control.focus()
   }
   if (search.value) toggle.click()
   filter()

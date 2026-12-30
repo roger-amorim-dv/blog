@@ -107,7 +107,7 @@ footer span { margin-right: auto }
   .entry { grid-template-columns: 1fr 88px; gap: 12px; padding: 23px 0; align-items: start }
   .entry img { grid-column: 2; grid-row: 1; margin-top: 3px }
   .entry div { grid-column: 1; grid-row: 1 }
-  .entry h3 { font-size: 20px }
+  .entry h3 { font-size: 20px; min-height: 30px }
   .entry p { font-size: 14px; margin-right: -100px; padding-top: 6px }
   .entry .arrow, .entry .meta span, .entry .meta time::after { display: none }
   .meta { font-size: 12px; gap: 7px }

@@ -8,7 +8,6 @@ require 'rdoc'
 require 'rdoc/markdown'
 require 'rdoc/markup/to_html'
 require 'time'
-require 'uri'
 require 'yaml'
 
 class Blog
@@ -34,7 +33,7 @@ class Blog
   end
 
   def validate_slug(slug)
-    abort "Use a unique slug like retry-budgets. Invalid or reserved slug #{slug.inspect}" unless
+    raise ArgumentError, "Invalid or reserved slug #{slug.inspect}. Use a name like retry-budgets." unless
       slug&.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) && !RESERVED.include?(slug)
   end
 
@@ -64,8 +63,8 @@ class Blog
     match = File.read(path).gsub("\r\n", "\n").match(/\A---\n(.+?)\n---\n(.+)\z/m)
     abort "#{path} needs a metadata block followed by Markdown." unless match && !match[2].strip.empty?
     data = YAML.safe_load(match[1], permitted_classes: [Date])
-    %w[title topic summary date].each do |key|
-      abort "#{path} needs a #{key}." unless data.is_a?(Hash) && !data[key].to_s.strip.empty?
+    %w[title topic summary].each do |key|
+      abort "#{path} needs a #{key}." unless data.is_a?(Hash) && data[key].is_a?(String) && !data[key].strip.empty?
     end
     date = Date.iso8601(data['date'].to_s)
     abort "#{path} needs a YYYY-MM-DD date." unless date.iso8601 == data['date'].to_s
@@ -130,10 +129,14 @@ end
 
 if __FILE__ == $PROGRAM_NAME
   Dir.chdir(__dir__)
-  case ARGV[0]
-  when 'new' then Blog.new.new_draft(ARGV[1])
-  when 'preview' then Blog.new(preview: true).build
-  when 'build', nil then Blog.new.build
-  else abort 'Usage: ruby blog.rb [new SLUG | preview | build]'
+  begin
+    case ARGV[0]
+    when 'new' then Blog.new.new_draft(ARGV[1])
+    when 'preview' then Blog.new(preview: true).build
+    when 'build', nil then Blog.new.build
+    else abort 'Usage: ruby blog.rb [new SLUG | preview | build]'
+    end
+  rescue ArgumentError, Errno::EEXIST => e
+    abort e.message
   end
 end

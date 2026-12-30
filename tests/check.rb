@@ -1,0 +1,75 @@
+# frozen_string_literal: true
+
+require 'tmpdir'
+require_relative '../blog'
+
+def check(condition, message)
+  raise message unless condition
+end
+
+def expect_failure(message)
+  yield
+  raise message
+rescue ArgumentError
+  true
+end
+
+source = File.expand_path('..', __dir__)
+Dir.mktmpdir do |folder|
+  Dir.chdir(folder) do
+    FileUtils.cp_r(%w[templates assets examples].map { |dir| File.join(source, dir) }, '.')
+    FileUtils.mkdir_p('posts')
+    ENV.delete('SITE_URL')
+    ENV['CF_PAGES'] = '1'
+    ENV['CF_PAGES_URL'] = 'https://123abc.notes.pages.dev'
+    blog = Blog.new
+    check(blog.origin == 'https://notes.pages.dev', 'Temporary deployment URL in canonical links')
+    blog.build
+    check(!File.exist?('dist/retry-budgets'), 'An example was deployed')
+    Blog.new(preview: true).build
+    check(File.read('.preview/index.html').include?('href="retry-budgets/index.html"'), 'Example missing from preview')
+
+    blog.new_draft('a-test')
+    blog.build
+    check(!File.exist?('dist/a-test'), 'Draft was deployed')
+    Blog.new(preview: true).build
+    check(File.exist?('.preview/a-test/index.html'), 'Missing draft')
+    check(!File.exist?('.preview/retry-budgets'), 'Preview mixed examples with drafts')
+
+    FileUtils.mv('drafts/a-test.md', 'posts/a-test.md')
+    File.write('posts/a-test.md', <<~MARKDOWN)
+      ---
+      title: "SRE & engineering"
+      date: "2026-12-26"
+      topic: SRE
+      summary: "A < B"
+      ---
+      ## Try it
+
+      This is **important**.
+
+      ```sh
+      echo "one" > file
+      ```
+    MARKDOWN
+    FileUtils.cp('examples/cost-per-job.md', 'posts/cost-per-job.md')
+    ENV['SITE_URL'] = 'https://blog.example.com/'
+    Blog.new.build
+    home = File.read('dist/index.html')
+    check(home.index('href="/a-test/"') < home.index('href="/cost-per-job/"'), 'Sort order is wrong')
+    page = File.read('dist/a-test/index.html')
+    check(page.include?('<strong>important</strong>') && page.include?('&gt; file'), 'Markdown rendering failed')
+    check(page.include?('SRE &amp; engineering'), 'Metadata is not escaped')
+    %w[a-test/index.html feed.xml sitemap.xml].each do |path|
+      check(File.read("dist/#{path}").include?('https://blog.example.com/a-test/'), "Incorrect URL in #{path}")
+    end
+
+    FileUtils.rm('posts/a-test.md')
+    Blog.new.build
+    check(!File.exist?('dist/a-test'), 'Removed article was retained')
+    %w[about assets ../unsafe Bad_Name].each do |slug|
+      expect_failure("Accepted #{slug}") { blog.validate_slug(slug) }
+    end
+  end
+end
+puts 'Publishing checks passed.'

@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+ruby tests/check.rb
+ruby blog.rb build
