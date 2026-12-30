@@ -36,6 +36,10 @@ sections:
     paragraphs:
       - En Clutch pasamos de atender a 60 cooperativas de crédito a más de 200 y aumentamos nuestros ingresos recurrentes anuales (ARR).
       - Lideré el diseño de una arquitectura en la nube que nos permitió incorporar nuevas cooperativas sin crear una plataforma para cada una. Con esta tecnología, una cooperativa local puede operar como una fintech. Sus socios pueden abrir cuentas y solicitar préstamos en línea con la institución en la que ya confían.
+  - heading: Lo que estoy explorando ahora
+    paragraphs:
+      - Me interesa especialmente crear herramientas de IA seguras para equipos de ingeniería. Por ejemplo, me gustaría que un asistente de IA detectara un cambio en Terraform que dejaría un contenedor de almacenamiento privado abierto al público, explicara el riesgo y propusiera una solución. Debería poder hacerlo sin permisos para aplicar el cambio.
+      - Ahí coinciden mis intereses por la seguridad de la información, la infraestructura como código (IaC) y la ingeniería de fiabilidad (SRE). Estoy explorando cómo definir en código los permisos de un agente, comprobar esos límites durante la integración continua y rastrear sus acciones sin guardar datos sensibles en los registros.
   - heading: Del desarrollo de software a la ingeniería en la nube
     paragraphs:
       - En Fecorp Consultoria e Auditoria Empresarial desarrollé software para presentar declaraciones fiscales. En CodeIT Solutions y después en Resource IT Solutions trabajé en una plataforma de seguros de salud para GAMA y Qualicorp.

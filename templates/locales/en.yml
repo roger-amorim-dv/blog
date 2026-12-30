@@ -36,6 +36,10 @@ sections:
     paragraphs:
       - At Clutch, we grew from serving 60 credit unions to more than 200 and increased our annual recurring revenue (ARR) along the way.
       - I led the design of a shared cloud architecture so we could bring new credit unions on board without building a separate platform for each one. That gives even a local credit union the tools to operate like a fintech. Members can open accounts and apply for loans online with an institution they already trust.
+  - heading: What I’m exploring now
+    paragraphs:
+      - I’m especially interested in building secure AI tools for engineering teams. For example, I’d like an AI assistant to flag a Terraform change that would make a private storage bucket public, explain the risk, and suggest a fix. It should be able to do all of that without permission to deploy anything.
+      - That’s where my interests in information security, infrastructure as code (IaC), and site reliability engineering (SRE) meet. I’m exploring how to define an agent’s permissions in code, test those limits in CI, and trace its actions without logging sensitive data.
   - heading: From software to cloud engineering
     paragraphs:
       - At Fecorp Consultoria e Auditoria Empresarial, I built tax reporting software. At CodeIT Solutions and later at Resource IT Solutions, I worked on a health insurance platform for GAMA and Qualicorp.
