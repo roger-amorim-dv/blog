@@ -14,7 +14,6 @@ class Blog
   AUTHOR = 'Roger Amorim'
   GITHUB = 'https://github.com/roger-amorim-dv'
   LINKEDIN = 'https://www.linkedin.com/in/roger-amorim-6a932a153/'
-  PORTRAIT = "#{GITHUB}.png?size=512"
   LANGUAGES = { 'en' => 'English', 'pt-BR' => 'Português do Brasil', 'es' => 'Español' }.freeze
   ART = %w[wave cubes orbit stairs].freeze
   RESERVED = %w[about assets index 404 en pt-br es].freeze

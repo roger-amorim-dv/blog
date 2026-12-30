@@ -4,10 +4,6 @@ try {
 } catch {}
 
 document.addEventListener('DOMContentLoaded', () => {
-  for (const portrait of document.querySelectorAll('.portrait')) {
-    portrait.onerror = () => { portrait.hidden = true }
-    if (portrait.complete && !portrait.naturalWidth) portrait.hidden = true
-  }
   const byId = id => document.getElementById(id)
   const theme = byId('theme')
   theme.hidden = false
