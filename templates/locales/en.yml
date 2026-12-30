@@ -32,10 +32,10 @@ draft:
 hello: Hi, I’m Roger
 bio: I’m a Senior Cloud Engineer at Clutch, based in São Paulo, Brazil. I have more than 10 years of experience building software and cloud infrastructure for healthcare, e-commerce, and financial services.
 sections:
-  - heading: Keeping credit unions online
+  - heading: Helping credit unions become fintechs
     paragraphs:
-      - Imagine you’re applying for a loan when the service goes offline. How long will you have to wait? Will the information you just entered still be there when you come back?
-      - Those questions guide my disaster recovery work at Clutch. I lead the effort to set and test recovery targets with engineering teams. I also design infrastructure that serves multiple credit unions and use AI to review code and automate routine operations.
+      - At Clutch, we grew from serving 60 credit unions to more than 200 and increased our annual recurring revenue (ARR) along the way.
+      - I led the design of a shared cloud architecture so we could bring new credit unions on board without building a separate platform for each one. That gives even a local credit union the tools to operate like a fintech. Members can open accounts and apply for loans online with an institution they already trust.
   - heading: From software to cloud engineering
     paragraphs:
       - At Fecorp Consultoria e Auditoria Empresarial, I built tax reporting software. At CodeIT Solutions and later at Resource IT Solutions, I worked on a health insurance platform for GAMA and Qualicorp.
@@ -44,7 +44,10 @@ sections:
   - heading: Building a company
     paragraphs:
       - I founded Enjoy IT Solutions and served as its CEO and CTO. We delivered more than 30 projects for over 20 clients, including Grupo Moura and Banco Sofisa. For Science Valley, I led the development of a platform that connected patients with clinical researchers and supported more than 15 studies a year.
-      - Running a consultancy taught me to start with what a customer needs to do and work backward to the technology. I bring that perspective to venture capital. I’m a member of Anjos do Brasil, where I’m learning about angel investing and advising startups.
+  - heading: Angel investing and venture capital
+    paragraphs:
+      - I’m a member of Anjos do Brasil and an aspiring angel investor. I’m studying how venture capital works, especially how investors evaluate early-stage startups.
+      - Running a consultancy taught me how much work can go into winning and serving one customer. That’s why I’m interested in how founders turn a solution for their first customer into a product they can sell to hundreds.
   - heading: Learning and teaching
     paragraphs:
       - I occasionally teach an AWS class as a volunteer at Escola da Nuvem. I help students prepare for certification exams and interviews for their first cloud jobs.

@@ -32,10 +32,10 @@ draft:
 hello: Hola, soy Roger
 bio: Vivo en São Paulo, Brasil, y soy ingeniero sénior de nube en Clutch. Tengo más de 10 años de experiencia desarrollando software e infraestructura en la nube para los sectores de salud, comercio electrónico y servicios financieros.
 sections:
-  - heading: Cómo mantener en línea a las cooperativas de crédito
+  - heading: Cómo ayudamos a las cooperativas de crédito a convertirse en fintechs
     paragraphs:
-      - Imagina que estás solicitando un préstamo y el servicio deja de funcionar. ¿Cuánto tendrás que esperar? Cuando vuelvas, ¿seguirán ahí los datos que acabas de introducir?
-      - Estas preguntas guían el trabajo de recuperación ante desastres que lidero en Clutch. Con los equipos de ingeniería, defino objetivos de recuperación y hago pruebas para comprobar si los cumplimos. También diseño la infraestructura que da servicio a varias cooperativas de crédito y uso IA para revisar código y automatizar tareas operativas.
+      - En Clutch pasamos de atender a 60 cooperativas de crédito a más de 200 y aumentamos nuestros ingresos recurrentes anuales (ARR).
+      - Lideré el diseño de una arquitectura en la nube que nos permitió incorporar nuevas cooperativas sin crear una plataforma para cada una. Con esta tecnología, una cooperativa local puede operar como una fintech. Sus socios pueden abrir cuentas y solicitar préstamos en línea con la institución en la que ya confían.
   - heading: Del desarrollo de software a la ingeniería en la nube
     paragraphs:
       - En Fecorp Consultoria e Auditoria Empresarial desarrollé software para presentar declaraciones fiscales. En CodeIT Solutions y después en Resource IT Solutions trabajé en una plataforma de seguros de salud para GAMA y Qualicorp.
@@ -44,7 +44,10 @@ sections:
   - heading: La experiencia de fundar una empresa
     paragraphs:
       - Fundé Enjoy IT Solutions y ejercí como CEO y CTO. Entregamos más de 30 proyectos para más de 20 clientes, entre ellos Grupo Moura y Banco Sofisa. Para Science Valley dirigí el desarrollo de una plataforma que conectaba a pacientes con investigadores clínicos y daba soporte a más de 15 estudios al año.
-      - Al dirigir la consultora aprendí a entender primero qué necesita hacer el cliente y después elegir la tecnología. Aplico esa misma perspectiva al capital de riesgo. Soy miembro de Anjos do Brasil, donde aprendo sobre inversión ángel y asesoría a startups.
+  - heading: Inversión ángel y capital de riesgo
+    paragraphs:
+      - Soy miembro de Anjos do Brasil y aspiro a convertirme en inversor ángel. Estudio el mercado de capital de riesgo, en particular cómo evalúan los inversores a las startups en sus primeras etapas.
+      - Al dirigir la consultora aprendí cuánto trabajo puede suponer captar y atender a un solo cliente. Por eso me interesa cómo los fundadores convierten la solución que crearon para su primer cliente en un producto que pueden vender a cientos de clientes más.
   - heading: Aprender y enseñar
     paragraphs:
       - De vez en cuando doy clases de AWS como voluntario en Escola da Nuvem. Ayudo a los estudiantes a prepararse para los exámenes de certificación y las entrevistas para su primer empleo en la nube.

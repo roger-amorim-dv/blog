@@ -32,10 +32,10 @@ draft:
 hello: Oi, eu sou o Roger
 bio: Moro em São Paulo e sou engenheiro de nuvem sênior na Clutch. Tenho mais de 10 anos de experiência desenvolvendo software e infraestrutura em nuvem para os setores de saúde, comércio eletrônico e serviços financeiros.
 sections:
-  - heading: Como manter as cooperativas de crédito no ar
+  - heading: Como ajudamos cooperativas de crédito a se tornarem fintechs
     paragraphs:
-      - Imagine que você está pedindo um empréstimo e o sistema sai do ar. Quanto tempo vai ter que esperar? Quando voltar, os dados que acabou de preencher ainda estarão lá?
-      - Essas perguntas orientam o trabalho de recuperação de desastres que lidero na Clutch. Junto com os times de engenharia, defino metas de recuperação e faço testes para verificar se conseguimos cumpri-las. Também projeto a infraestrutura que atende a várias cooperativas de crédito e uso IA para revisar código e automatizar tarefas operacionais.
+      - Na Clutch, passamos de 60 para mais de 200 cooperativas de crédito atendidas e aumentamos nossa receita recorrente anual (ARR).
+      - Liderei o desenho de uma arquitetura em nuvem que nos permitiu atender novas cooperativas sem criar uma plataforma para cada uma. Com essa tecnologia, uma cooperativa local pode operar como uma fintech. Os cooperados podem abrir contas e pedir empréstimos pela internet com a instituição em que já confiam.
   - heading: Do desenvolvimento de software à engenharia de nuvem
     paragraphs:
       - Na Fecorp Consultoria e Auditoria Empresarial, desenvolvi software para a entrega de obrigações fiscais. Na CodeIT Solutions e depois na Resource IT Solutions, trabalhei em uma plataforma de planos de saúde para a GAMA e a Qualicorp.
@@ -44,7 +44,10 @@ sections:
   - heading: A experiência de empreender
     paragraphs:
       - Fundei a Enjoy IT Solutions, onde atuei como CEO e CTO. Entregamos mais de 30 projetos para mais de 20 clientes, entre eles o Grupo Moura e o Banco Sofisa. Para a Science Valley, liderei o desenvolvimento de uma plataforma que conectava pacientes a pesquisadores clínicos e dava suporte a mais de 15 estudos por ano.
-      - À frente da consultoria, aprendi a entender primeiro o que o cliente precisa fazer e só então escolher a tecnologia. Levo essa perspectiva para o mundo do capital de risco. Sou membro da Anjos do Brasil, onde aprendo sobre investimento-anjo e mentoria para startups.
+  - heading: Investimento-anjo e venture capital
+    paragraphs:
+      - Sou membro da Anjos do Brasil e estou me preparando para atuar como investidor-anjo. Estudo o mercado de venture capital, especialmente como os investidores avaliam startups em estágio inicial.
+      - À frente da consultoria, aprendi quanto trabalho pode dar conquistar e atender um único cliente. Por isso, me interessa entender como os fundadores transformam a solução que criaram para o primeiro cliente em um produto que podem vender para centenas de outros.
   - heading: Aprender e ensinar
     paragraphs:
       - De vez em quando, assumo uma turma de AWS como voluntário na Escola da Nuvem. Ajudo os alunos a se preparar para provas de certificação e entrevistas para o primeiro emprego na área de nuvem.
