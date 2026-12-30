@@ -12,6 +12,14 @@ role: Engenheiro de nuvem sênior na Clutch
 latest: Artigos recentes
 filter: Filtrar artigos por tema
 topics: Todos os temas
+categories:
+  cloud: Engenharia de nuvem
+  architecture: Arquitetura de software
+  security: Segurança
+  devops: DevOps
+  sre: SRE
+  ai: IA
+  investing: Investimento-anjo
 search: Buscar artigos
 placeholder: Buscar por título, tema ou resumo…
 empty: Estou preparando meu primeiro artigo. Assine o feed para receber o texto assim que eu publicar.
@@ -26,7 +34,6 @@ date: "%{day} de %{month} de %{year}"
 missing: Página não encontrada
 original: Idioma do artigo
 draft:
-  topic: Engenharia
   summary: Uma breve descrição para a lista de artigos e o feed RSS.
   body: Escreva o primeiro parágrafo aqui.
 hello: Oi, eu sou o Roger

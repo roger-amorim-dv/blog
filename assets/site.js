@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const topic = byId('topic')
   const search = byId('search')
   const toggle = byId('toggle-search')
+  const welcome = byId('welcome')
   const articles = [...document.querySelectorAll('.entry')]
   const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
   function filter() {
@@ -27,7 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
       article.hidden = (topic.value && topic.value !== article.dataset.topic) ||
         !normalize(article.textContent).includes(query)
     }
-    byId('no-results').hidden = articles.some(article => !article.hidden)
+    if (welcome) welcome.hidden = Boolean(topic.value)
+    byId('no-results').hidden = (welcome && !welcome.hidden) || articles.some(article => !article.hidden)
   }
   topic.onchange = search.oninput = filter
   toggle.onclick = () => {

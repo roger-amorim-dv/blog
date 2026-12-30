@@ -1,7 +1,7 @@
 ---
 title: "Una pregunta para la evaluación técnica"
 date: "2026-12-01"
-topic: "Capital de riesgo"
+topic: "Inversión ángel"
 summary: "Lo que la incorporación del último cliente revela sobre una empresa de software."
 art: stairs
 ---

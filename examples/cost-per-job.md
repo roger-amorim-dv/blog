@@ -1,7 +1,7 @@
 ---
 title: "What does one successful job cost?"
 date: "2026-12-08"
-topic: "Engineering"
+topic: "Cloud Engineering"
 summary: "A more useful way to read the cloud bill for a busy background queue."
 art: orbit
 ---

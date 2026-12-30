@@ -1,7 +1,7 @@
 ---
 title: "Quanto custa uma tarefa concluída?"
 date: "2026-12-08"
-topic: "Engenharia"
+topic: "Engenharia de nuvem"
 summary: "Uma forma de entender a conta da nuvem quando a fila de processamento não para de crescer."
 art: orbit
 ---

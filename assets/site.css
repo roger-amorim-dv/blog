@@ -86,7 +86,7 @@ html:not(:lang(en)) .hero h1 { font-size: clamp(40px, 5.35vw, 68px) }
 h2 { font-size: 26px; line-height: 1.25; letter-spacing: -.045em }
 #tools { gap: 10px }
 select, #toggle-search, input { border: 1px solid var(--line); border-radius: 8px; height: 38px; font-size: 14px }
-select { width: 156px; padding: 0 12px; field-sizing: content; min-width: 106px }
+select { width: 222px; padding: 0 12px; field-sizing: content; min-width: 106px }
 @supports (field-sizing: content) { select { width: auto } }
 #toggle-search { width: 39px; display: grid; place-items: center }
 #toggle-search[aria-expanded=true] { color: var(--accent); border-color: currentColor }
@@ -152,7 +152,7 @@ footer span { margin-right: auto }
   .profile .prose h2 { font-size: 26px }
   .toolbar h2 { font-size: 21px }
   #tools { gap: 6px }
-  select { padding: 0 7px; font-size: 13px; min-width: 90px; max-width: 140px }
+  select { padding: 0 7px; font-size: 13px; min-width: 90px; max-width: 202px }
   .entry { grid-template-columns: 1fr 88px; gap: 12px; padding: 23px 0; align-items: start }
   .entry img { grid-column: 2; grid-row: 1; margin-top: 3px }
   .entry div { grid-column: 1; grid-row: 1 }
@@ -166,9 +166,9 @@ footer span { margin-right: auto }
 }
 @media (max-width: 470px) {
   .toolbar { flex-wrap: wrap; gap: 12px }
-  html:not(:lang(en)) .toolbar h2 { flex-basis: 100% }
-  html:not(:lang(en)) #tools { width: 100% }
-  html:not(:lang(en)) select { flex: 1; max-width: none }
+  .toolbar h2 { flex-basis: 100% }
+  #tools { width: 100% }
+  select { flex: 1; max-width: none }
   .profile-links { gap: 12px 16px; font-size: 14px }
   .empty a { display: block; margin: 12px 0 0 }
 }

@@ -1,7 +1,7 @@
 ---
 title: "A question for technical due diligence"
 date: "2026-12-01"
-topic: "Venture Capital"
+topic: "Angel Investing"
 summary: "What the last customer onboarding can tell you about a software business."
 art: stairs
 ---

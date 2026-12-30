@@ -1,6 +1,6 @@
 # Field Notes
 
-Roger Amorim’s weekly blog about engineering, DevOps, site reliability and venture capital.
+Roger Amorim’s weekly blog about Cloud Engineering, Software Architecture, Security, DevOps, SRE, AI, and Angel Investing.
 
 Every Markdown file in `posts/` becomes a page. For example, `posts/retry-budgets.md` becomes `/retry-budgets/`. You can change a title or date without changing the URL. Keep the filename stable once you share the link.
 
@@ -13,6 +13,8 @@ ruby blog.rb new retry-budgets
 ```
 
 Edit `drafts/retry-budgets.md`. Keep the metadata at the top. Use the date you want readers to see.
+
+Use any of the seven topics above in the `topic` field. The filter recognizes their English, Portuguese and Spanish labels and displays them in the reader’s language. Custom topics appear automatically when you publish a post under them.
 
 ```markdown
 ---

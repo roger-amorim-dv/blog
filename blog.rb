@@ -46,13 +46,14 @@ class Blog
     abort 'That article already exists.' if File.exist?("posts#{filename}")
     path = "drafts#{filename}"
     FileUtils.mkdir_p(File.dirname(path))
-    draft = strings_for(locale).fetch('draft')
+    strings = strings_for(locale)
+    draft = strings.fetch('draft')
     File.open(path, 'wx') do |file|
       file.puts <<~MARKDOWN
         ---
         title: "#{slug.tr('-', ' ').capitalize}"
         date: "#{Date.today.iso8601}"
-        topic: "#{draft.fetch('topic')}"
+        topic: "#{strings.fetch('categories').fetch('cloud')}"
         summary: "#{draft.fetch('summary')}"
         ---
 
@@ -89,7 +90,15 @@ class Blog
   end
 
   def strings_for(lang)
-    YAML.safe_load(File.read("templates/locales/#{lang.downcase}.yml", encoding: 'UTF-8'))
+    @locales ||= {}
+    @locales[lang] ||= YAML.safe_load(File.read("templates/locales/#{lang.downcase}.yml", encoding: 'UTF-8'))
+  end
+
+  def localized_topic(topic)
+    @category_keys ||= LANGUAGES.keys.each_with_object({}) do |lang, keys|
+      strings_for(lang).fetch('categories').each { |key, label| keys[label.downcase] = key }
+    end
+    @strings.fetch('categories').fetch(@category_keys[topic.strip.downcase], topic.strip)
   end
 
   def format_date(date)
@@ -142,11 +151,13 @@ class Blog
     posts = groups.values.map do |versions|
       # Keep the archive complete even when a translation hasn't been written yet.
       available = LANGUAGES.keys & versions.keys
-      (versions[lang] || versions.fetch(available.first)).merge(translations: available)
+      post = versions[lang] || versions.fetch(available.first)
+      post.merge(translations: available, topic: localized_topic(post[:topic]))
     end.sort_by { |p| [p[:date], p[:path]] }.reverse
 
     FileUtils.mkdir_p(@output + url('/'))
-    page('/', "#{@strings.fetch('title')} — #{AUTHOR}", @strings.fetch('description'), render('index', posts: posts))
+    topics = @strings.fetch('categories').values | posts.map { |post| post[:topic] }.sort
+    page('/', "#{@strings.fetch('title')} — #{AUTHOR}", @strings.fetch('description'), render('index', posts: posts, topics: topics))
     page('/about/', @strings.fetch('profile'), @strings.fetch('bio'), render('about'))
     page('/404.html', @strings.fetch('missing'), '', render('404'))
     posts.each_with_index do |post, i|

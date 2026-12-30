@@ -1,7 +1,7 @@
 ---
 title: "Uma pergunta para a diligência técnica"
 date: "2026-12-01"
-topic: "Capital de risco"
+topic: "Investimento-anjo"
 summary: "O que a implantação mais recente em um cliente revela sobre uma empresa de software."
 art: stairs
 ---

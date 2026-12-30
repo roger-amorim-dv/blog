@@ -1,7 +1,7 @@
 ---
 title: "¿Cuánto cuesta una tarea completada?"
 date: "2026-12-08"
-topic: "Ingeniería"
+topic: "Ingeniería en la nube"
 summary: "Una forma de interpretar la factura de la nube cuando la cola de tareas no para de crecer."
 art: orbit
 ---

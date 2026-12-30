@@ -28,6 +28,10 @@ Dir.mktmpdir do |folder|
     check(!File.exist?('dist/retry-budgets'), 'An example was deployed')
     Blog::LANGUAGES.each_key do |lang|
       base = "dist#{blog.url('/', lang)}"
+      categories = blog.strings_for(lang).fetch('categories')
+      check(categories.keys == %w[cloud architecture security devops sre ai investing], "Missing topics in #{lang}")
+      homepage = File.read(base + 'index.html', encoding: 'UTF-8')
+      check(homepage.scan(%r{<option>(.*?)</option>}).flatten == categories.values, "Empty site filter missing topics in #{lang}")
       check(blog.strings_for(lang).keys.sort == blog.strings_for('en').keys.sort, "Incomplete #{lang} translations")
       %w[index.html about/index.html 404.html].each do |path|
         html = File.read(base + path, encoding: 'UTF-8')
@@ -40,6 +44,9 @@ Dir.mktmpdir do |folder|
     preview = File.read('.preview/pt-br/retry-budgets/index.html', encoding: 'UTF-8')
     check(preview.include?('22 de dez de 2026'), 'Expected localized article date')
     check(preview.include?('href="../../es/retry-budgets/index.html"'), 'Language switch lost the article')
+    pt_home = File.read('.preview/pt-br/index.html', encoding: 'UTF-8')
+    check(pt_home.include?('data-topic="Investimento-anjo"'), 'Missing translated topic on example')
+    check(pt_home.scan('<option>').size == 7, 'Duplicate topics in preview')
 
     blog.new_draft('a-test')
     blog.build
@@ -69,6 +76,8 @@ Dir.mktmpdir do |folder|
     Blog.new.build
     home = File.read('dist/index.html')
     check(home.index('href="/a-test/"') < home.index('href="/cost-per-job/"'), 'Sort order is wrong')
+    es_home = File.read('dist/es/index.html', encoding: 'UTF-8')
+    check(es_home.include?('data-topic="Ingeniería en la nube"'), 'Fallback article should match the Spanish filter')
     page = File.read('dist/a-test/index.html', encoding: 'UTF-8')
     check(page.include?('<strong>important</strong>') && page.include?('&gt; file'), 'Markdown rendering failed')
     check(page.include?('Ação e reação.'), 'UTF-8 Markdown was corrupted')
