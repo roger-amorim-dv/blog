@@ -40,7 +40,7 @@
   </header>
   <main class="wrap" id="main"><%= body %></main>
   <footer class="wrap">
-    <span>© <%= Date.today.year %> <%= Blog::AUTHOR %></span>
+    <span>© <%= Date.today.year %></span>
     <a href="<%= Blog::GITHUB %>">GitHub ↗</a>
     <a class="rss" href="<%= site.url('/feed.xml') %>" aria-label="<%= t['feed'] %>" title="<%= t['feed'] %>">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="1.4" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>
